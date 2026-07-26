@@ -78,12 +78,14 @@
             flex-direction: column;
             align-items: center;
             margin-top: 10px;
+            width: 100%;
         }
 
+        /* লোগোর সাইজ স্বাভাবিক ও বড় করা হলো */
         .logo-banner {
-            max-width: 220px;
-            width: 80%;
-            margin-bottom: 10px;
+            width: 85%;
+            max-width: 320px;
+            margin-bottom: 12px;
             filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
         }
 
@@ -223,7 +225,7 @@
 
         <!-- ক্লিয়ার সাদা ঝাপসা স্ক্রিন -->
         <div class="loading-screen" id="loader">
-            <img src="fucklogo.webp" alt="Logo" style="max-width: 180px; margin-bottom: 10px;">
+            <img src="fucklogo.webp" alt="Logo" style="max-width: 220px; margin-bottom: 10px;">
             <h3 style="font-weight: 600; color: #111;">Free Signup Page Loading...</h3>
             <div class="spinner"></div>
         </div>
@@ -239,16 +241,14 @@
             currentIndex = (currentIndex + 1) % images.length;
             images[currentIndex].classList.add('active');
 
-            // ১ম ছবি থাকলে ৩০০০ms (৩ সে.), বাকি ছবিতে ১০০০০০ms (১ সে.) পর পর রান হবে
             let nextDelay = (currentIndex === 0) ? 3000 : 1000;
             setTimeout(rotateImages, nextDelay);
         }
 
-        // প্রথম ডিল্যে ৩ সেকেন্ড দিয়ে স্লাইডার শুরু
         setTimeout(rotateImages, 3000);
 
         // ২. অফার লিংক
-        const affiliateLink = "https://paysale.g2afse.com/click?pid=125904&offer_id=10199&sub1=lannnnn222";
+        const affiliateLink = "https://paysale.g2afse.com/click?pid=125904&offer_id=10199&sub1=lannnnn";
 
         // ৩. বট প্রোটেকশন (প্রথম ২ সেকেন্ড ক্লিক লক)
         let canClick = false;
