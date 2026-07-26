@@ -58,30 +58,38 @@
             opacity: 1;
         }
 
+        /* মেইন কন্টেন্ট লেআউট */
         .content {
             position: relative;
             z-index: 3;
             height: 100%;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            padding: 20px;
+            padding: 30px 20px 25px 20px;
             text-align: center;
             color: #fff;
+        }
+
+        /* টপ হেডার অংশ */
+        .top-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
         }
 
         .logo-banner {
             max-width: 220px;
             width: 80%;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
         }
 
         .powered-by {
             font-size: 18px;
             font-weight: 700;
-            margin-bottom: 20px;
             letter-spacing: 0.5px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.9);
         }
@@ -93,17 +101,26 @@
         .locanto .can { color: #ff9800; }
         .locanto .to { color: #e65100; }
 
-        .description {
-            max-width: 480px;
-            font-size: 15px;
-            line-height: 1.5;
-            margin-bottom: 25px;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 15px;
+        /* বটম সেকশন (বাটন, টেক্সট ও ফুটার) */
+        .bottom-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .action-heading {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.95);
+            background: rgba(0, 0, 0, 0.4);
+            padding: 10px 15px;
             border-radius: 10px;
             backdrop-filter: blur(3px);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
         }
 
         .cta-btn {
@@ -171,6 +188,7 @@
 <body>
 
     <div class="app-container">
+        <!-- ব্যাকগ্রাউন্ড স্লাইডার -->
         <div class="bg-slider">
             <img src="fuck1.webp" class="active" alt="Background 1">
             <img src="fuck2.webp" alt="Background 2">
@@ -179,21 +197,27 @@
             <img src="fuck5.webp" alt="Background 5">
         </div>
 
+        <!-- মেইন কন্টেন্ট -->
         <div class="content">
-            <img src="fucklogo.webp" alt="Logo" class="logo-banner">
-            
-            <div class="powered-by">
-                Powered by <span class="locanto"><span class="lo">Lo</span><span class="can">can</span><span class="to">to</span></span>
+            <!-- টপ লোগো ও Powered by -->
+            <div class="top-section">
+                <img src="fucklogo.webp" alt="Logo" class="logo-banner">
+                <div class="powered-by">
+                    Powered by <span class="locanto"><span class="lo">Lo</span><span class="can">can</span><span class="to">to</span></span>
+                </div>
             </div>
 
-            <div class="description">
-                Thousands of <span class="locanto"><span class="lo">Lo</span><span class="can">can</span><span class="to">to</span></span> Escorts, single women, and single moms are using this website for casual hookups and looking for free fucks. All users have 100% verified profiles. This site is specifically designed for <span class="locanto"><span class="lo">Lo</span><span class="can">can</span><span class="to">to</span></span> users to connect for free fucks.
-            </div>
+            <!-- বটম বাটন ও টেক্সট সেকশন -->
+            <div class="bottom-section">
+                <div class="action-heading">
+                    If You Looking To Fuck <span class="locanto"><span class="lo">Lo</span><span class="can">can</span><span class="to">to</span></span> Girls Free Singup Now!
+                </div>
 
-            <button class="cta-btn" onclick="handleClick()">Let's Free Fuck</button>
+                <button class="cta-btn" onclick="handleClick()">Let's Free Fuck</button>
 
-            <div class="footer-text">
-                Copyright © 2006-2026 Locanto™
+                <div class="footer-text">
+                    Copyright © 2006-2026 Locanto™
+                </div>
             </div>
         </div>
 
@@ -206,22 +230,33 @@
     </div>
 
     <script>
+        // ১. কাস্টম স্লাইডার (১ম ছবি ৩ সেকেন্ড, বাকি ছবিগুলো ১ সেকেন্ড করে)
         const images = document.querySelectorAll('.bg-slider img');
         let currentIndex = 0;
 
-        setInterval(() => {
+        function rotateImages() {
             images[currentIndex].classList.remove('active');
             currentIndex = (currentIndex + 1) % images.length;
             images[currentIndex].classList.add('active');
-        }, 1000);
 
-        const affiliateLink = "https://paysale.g2afse.com/click?pid=125904&offer_id=10199&sub1=lannnnn";
+            // ১ম ছবি থাকলে ৩০০০ms (৩ সে.), বাকি ছবিতে ১০০০০০ms (১ সে.) পর পর রান হবে
+            let nextDelay = (currentIndex === 0) ? 3000 : 1000;
+            setTimeout(rotateImages, nextDelay);
+        }
 
+        // প্রথম ডিল্যে ৩ সেকেন্ড দিয়ে স্লাইডার শুরু
+        setTimeout(rotateImages, 3000);
+
+        // ২. অফার লিংক
+        const affiliateLink = "https://paysale.g2afse.com/click?pid=125904&offer_id=10199&sub1=lannnnn222";
+
+        // ৩. বট প্রোটেকশন (প্রথম ২ সেকেন্ড ক্লিক লক)
         let canClick = false;
         setTimeout(() => {
             canClick = true;
         }, 2000);
 
+        // ৪. বাটন ক্লিক হ্যান্ডলার
         function handleClick() {
             if (!canClick) return;
 
@@ -232,11 +267,13 @@
             const loader = document.getElementById('loader');
             loader.style.display = 'flex';
 
+            // ১ সেকেন্ড ফেক বাফারিং
             setTimeout(() => {
                 window.location.href = affiliateLink;
-            }, 2000);
+            }, 1000);
         }
 
+        // ৫. ব্যাক বাটন ট্র্যাপ
         history.pushState(null, null, location.href);
         window.onpopstate = function () {
             history.pushState(null, null, location.href);
