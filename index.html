@@ -81,19 +81,22 @@
             width: 100%;
         }
 
-        /* লোগোর সাইজ স্বাভাবিক ও বড় করা হলো */
+        /* লোগোর সাইজ ও নিচে সাদা গ্লো/শেড ইফেক্ট */
         .logo-banner {
             width: 85%;
             max-width: 320px;
-            margin-bottom: 12px;
-            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
+            margin-bottom: 0px; /* মার্জিন কমানো হয়েছে */
+            /* লোগোকে ফুটানোর জন্য ব্যাকগ্রাউন্ডে সাদা গ্লো ও শেড */
+            filter: drop-shadow(0px 0px 10px rgba(255, 255, 255, 0.85)) drop-shadow(0px 2px 4px rgba(0,0,0,0.8));
         }
 
+        /* লোগোর ঠিক নিচে লাগানো হলো */
         .powered-by {
             font-size: 18px;
             font-weight: 700;
             letter-spacing: 0.5px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+            margin-top: -8px; /* লোগোর ঠিক নিচে ঠেকানোর জন্য নেগেটিভ মার্জিন */
         }
 
         .locanto {
@@ -151,7 +154,7 @@
             text-shadow: 0 1px 3px rgba(0,0,0,0.9);
         }
 
-        /* ক্লিয়ার সাদা ঝাপসা লোডিং স্ক্রিন */
+        /* ক্লিয়ার সাদা ঝাপসা লোডিং স্ক্রিন */
         .loading-screen {
             display: none;
             position: absolute;
@@ -223,7 +226,7 @@
             </div>
         </div>
 
-        <!-- ক্লিয়ার সাদা ঝাপসা স্ক্রিন -->
+        <!-- ক্লিয়ার সাদা ঝাপসা স্ক্রিন -->
         <div class="loading-screen" id="loader">
             <img src="fucklogo.webp" alt="Logo" style="max-width: 220px; margin-bottom: 10px;">
             <h3 style="font-weight: 600; color: #111;">Free Signup Page Loading...</h3>
